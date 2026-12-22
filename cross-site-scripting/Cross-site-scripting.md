@@ -2,8 +2,6 @@
 
 Bem-vindo(a) ao meu repositório de relatórios técnicos focados em **Cross-Site Scripting (XSS)**, baseados nos laboratórios práticos da [PortSwigger Web Security Academy](https://portswigger.net/web-security/all-labs).
 
-O objetivo deste espaço vai além de registrar *payloads* ou concluir desafios: cada relatório documenta uma **investigação de segurança completa**, simulando entregas reais de um ambiente corporativo de **AppSec (Application Security)** ou **Pentest Web**.
-
 ## 📊 Relatórios
 
 Clique em **Ler Relatório** para acessar a análise técnica completa de cada laboratório.
