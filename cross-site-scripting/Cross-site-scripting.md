@@ -14,20 +14,5 @@ Clique em **Ler Relatório** para acessar a análise técnica completa de cada l
 | [**Ler Relatório**](./02-stored-xss-html-context.md) | Stored XSS into HTML context with nothing encoded |
 | *Em breve* | DOM XSS in document.write sink using source location.search |
 
-## 🛠️ Ferramentas e Metodologia Utilizada
-
-* **Proxy e Interceptação:** Burp Suite (Community/Professional) — *Repeater*, *Proxy*, *DOM Invader*.
-
-* **Análise no Cliente:** DevTools do Navegador (Inspeção de DOM, Console e Depurador JavaScript).
-
 * **Referências Técnicas:** [OWASP Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) e [PortSwigger XSS Cheat Sheet](https://portswigger.net/web-security/cross-site-scripting/cheat-sheet).
 
-## 📬 Contato
-
-Fique à vontade para explorar os relatórios ou entrar em contato para trocar ideias sobre **AppSec**, **Pentest Web** ou oportunidades na área de Cibersegurança:
-
-* **LinkedIn:** [Seu Nome](https://www.linkedin.com/in/seu-perfil/)
-
-* **GitHub:** [@seu-usuario](https://github.com/seu-usuario)
-
-* **E-mail:** seu.email@exemplo.com
