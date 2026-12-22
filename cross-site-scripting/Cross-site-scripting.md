@@ -10,7 +10,7 @@ Clique em **Ler Relatório** para acessar a análise técnica completa de cada l
 
 | Relatório | Laboratório |
 | :---: | :--- |
-| [**Ler Relatório**](./portswigger-reflected-xss-attribute-angle-brackets-encoded.md) | Reflected XSS into HTML context with nothing encoded |
+| [**Ler Relatório**](./portswigger-reflected-xss-attribute-angle-brackets-encoded.md) | PortSwigger Lab: Reflected XSS into Attribute (Encoded Angle Brackets) |
 | [**Ler Relatório**](./02-stored-xss-html-context.md) | Stored XSS into HTML context with nothing encoded |
 | *Em breve* | DOM XSS in document.write sink using source location.search |
 
