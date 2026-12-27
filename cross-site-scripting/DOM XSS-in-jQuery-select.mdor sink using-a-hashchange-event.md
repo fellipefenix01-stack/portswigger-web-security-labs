@@ -1,5 +1,5 @@
 # [PortSwigger XSS] <Nome do Lab> — <Tipo: Reflected / Stored / DOM>
-
+De : Fellipe Marques Sales
 - **Plataforma:** PortSwigger Web Security Academy
 - **Dificuldade:** Apprentice / Practitioner / Expert
 - **CWE:** CWE-79 (Improper Neutralization of Input During Web Page Generation)
@@ -10,13 +10,29 @@
 Nesse laboratório uma simples função de rolagem automática de um blog transforma um fragmento da URL em uma Injeção de HTML dentro de um seletor $(). Essa vulnerabilidade abre espaço para um ataque de Self-xss com um <iframe> com onload para entregar o exploit para a vítima 
 
 ## 2. Reconhecimento e Contexto da Entrada
-O evento window.onhashchange só dispara quando o trecho após "#" muda após a página já ter carregado. Pressionar Enter de novo na mesma URL não aciona o evento.
+## Etapa 1
+O evento window.onhashchange só dispara quando o trecho após "#" muda após a página já ter carregado. Pressionar Enter de novo na mesma URL não aciona o evento
+
 <img width="542" height="92" alt="image" src="https://github.com/user-attachments/assets/fb3638a3-ade5-4f34-b6a0-78393e478489" />
+
 ` $(window).on('hashchange', function(){ `
+
+## Etapa 2 · Source
 
 Extração e decodificação da hash
 location.hash.slice(1) remove o símbolo "#" inicial, e decodeURIComponent() desfaz a codificação de URL (como %20 ou %3C), entregando a string controlada pelo usuário.
-<img width="536" height="95" alt="image" src="https://github.com/user-attachments/assets/36625853-a099-44b5-87f4-5f37d23587b1" />
+
+<img width="560" height="102" alt="image" src="https://github.com/user-attachments/assets/5ca09bca-9ef4-43a6-bc51-e9641101b1ae" />
+
+`var post = $('section.blog-list h2:contains(' + decodeURIComponent(window.location.hash.slice(1)) + ')');`
+## Etapa 3 · Sink Vulnerável
+Injeção no seletor jQuery $()
+Em vez de atuar apenas como seletor CSS buscando o <h2> dentro de section.blog-list, o seletor $() do jQuery cria elementos HTML reais quando recebe tags como <img src=x onerror=print()>.
+<img width="560" height="102" alt="image" src="https://github.com/user-attachments/assets/fcc7f58e-4b52-4bd1-b043-53398b2ddc1c" />
+
+
+
+
 
 
 
