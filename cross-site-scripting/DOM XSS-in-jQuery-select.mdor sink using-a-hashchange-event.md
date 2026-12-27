@@ -6,14 +6,14 @@ De : Fellipe Marques Sales
 - **Severidade (CVSS 3.1):** <Score> (<Vector, ex.: CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N>)
 - **Alvo / Parâmetro / Método:** `<METHOD> /caminho?parametro=`
 
-## 1. Resumo Executivo
+# 1. Resumo Executivo
 Nesse laboratório uma simples função de rolagem automática de um blog transforma um fragmento da URL em uma Injeção de HTML dentro de um seletor $(). Essa vulnerabilidade abre espaço para um ataque de Self-xss com um <iframe> com onload para entregar o exploit para a vítima 
 
 ## 2. Reconhecimento e Contexto da Entrada
 ## Etapa 1
 O evento window.onhashchange só dispara quando o trecho após "#" muda após a página já ter carregado. Pressionar Enter de novo na mesma URL não aciona o evento
 
-<img width="542" height="92" alt="image" src="https://github.com/user-attachments/assets/fb3638a3-ade5-4f34-b6a0-78393e478489" />
+<img width="545" height="119" alt="image" src="https://github.com/user-attachments/assets/ad8a6a3c-2d7b-4496-bd70-39b33a386b2d" />
 
 ` $(window).on('hashchange', function(){ `
 
@@ -22,22 +22,30 @@ O evento window.onhashchange só dispara quando o trecho após "#" muda após a 
 Extração e decodificação da hash
 location.hash.slice(1) remove o símbolo "#" inicial, e decodeURIComponent() desfaz a codificação de URL (como %20 ou %3C), entregando a string controlada pelo usuário.
 
-<img width="560" height="102" alt="image" src="https://github.com/user-attachments/assets/5ca09bca-9ef4-43a6-bc51-e9641101b1ae" />
+<img width="544" height="124" alt="image" src="https://github.com/user-attachments/assets/2d591ade-2853-413a-b1d7-b9afdee050a8" />
 
-`var post = $('section.blog-list h2:contains(' + decodeURIComponent(window.location.hash.slice(1)) + ')');`
+`(' + decodeURIComponent(window.location.hash.slice(1)) + ')');`
 ## Etapa 3 · Sink Vulnerável
+
 Injeção no seletor jQuery $()
-Em vez de atuar apenas como seletor CSS buscando o <h2> dentro de section.blog-list, o seletor $() do jQuery cria elementos HTML reais quando recebe tags como <img src=x onerror=print()>.
-<img width="560" height="102" alt="image" src="https://github.com/user-attachments/assets/fcc7f58e-4b52-4bd1-b043-53398b2ddc1c" />
+Em vez de atuar apenas como seletor CSS buscando o h2 dentro de section.blog-list, o seletor $() do jQuery cria elementos HTML reais quando recebe tags como img src=x onerror=print().
 
+<img width="544" height="124" alt="image" src="https://github.com/user-attachments/assets/0b50ff17-2b0d-4d27-b655-b6922fe1b6c9" />
 
+`var post = $('section.blog-list h2:contains`
 
+## Etapa 4 · Recurso Legítimo
+Rolagem automática com scrollIntoView()
+Quando a hash corresponde ao título de um post existente, o código obtém o elemento DOM via .get(0) e chama scrollIntoView() para rolar a página até a postagem.
 
+<img width="548" height="122" alt="image" src="https://github.com/user-attachments/assets/db172160-a455-4ba4-8588-8429523cada5" />
 
+`if (post) post.get(0).scrollIntoView();`
 
+# 3. Reprodução Passo a Passo (PoC)
 
+<img width="960" height="320" alt="image" src="https://github.com/user-attachments/assets/c7771b9c-3393-4c5a-b4c2-40d99d25a39c" />
 
-## 3. Reprodução Passo a Passo (PoC)
 1. Passo numerado e reprodutível.
 2. Payload final utilizado e por que ele contornou a restrição.
 
