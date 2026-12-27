@@ -58,7 +58,7 @@ Carregou https://example.com/# com sucesso.
 
 `onload="this.src+='<img src=x onerror=print()>'">`
 
-onload concatenou <img src=x onerror=print()> à hash.
+onload concatenou img src=x onerror=print() à hash.
 
 hashchange & XSS
 onhashchange disparou → print() executado!
@@ -67,10 +67,12 @@ Exploit entregue à vítima! O iframe carregou o blog com "#", alterou a hash no
   
 ### 4. Recomendações Estruturadas para Remediação e Neutralização
 1\. Eliminação do Seletor Vulnerável e Adoção de APIs Nativas
+**Substituição da Função** **$()** **por Seletores Nativos**: O uso da função `$()` do jQuery para avaliar variáveis vindas do hash deve ser descontinuado. A busca de elementos no DOM deve ser feita com seletores nativos estritos, como `document.querySelector` ou `document.querySelectorAll`.
+
 
 2\. Sanitização e Validação do Fragmento de Hash
+**Validação por Lista de Permissões (Allowlist)**: Antes de processar qualquer valor extraído de `window.location.hash` ou `decodeURIComponent`, a aplicação deve validar rigorosamente o conteúdo contra uma lista de permissões (*allowlist*). A entrada deve aceitar exclusivamente caracteres alfanuméricos e hífens correspondentes a identificadores válidos, rejeitando qualquer caractere de marcação como `&lt;` ou `&gt;`.
 
 3\. Manipulação Segura de Dados de URL
-
-# De : Fellipe Marques Sales 
+Todos os dados lidos a partir do fragmento de hash devem ser manipulados estritamente como strings literais. Caso haja necessidade de atribuir ou comparar textos na interface, deve-se utilizar a propriedade `textContent` dos nós do DOM, que interpreta o conteúdo puramente como texto sem executar marcações HTML.
 
