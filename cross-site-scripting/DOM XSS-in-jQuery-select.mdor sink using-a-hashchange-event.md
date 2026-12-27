@@ -43,12 +43,28 @@ Quando a hash corresponde ao título de um post existente, o código obtém o el
 `if (post) post.get(0).scrollIntoView();`
 
 # 3. Reprodução Passo a Passo (PoC)
-
+Se você copiar a URL `https://example.com/#<img src=x onerror=print()>` e enviá-la diretamente à vítima, o navegador abre a página já com aquela hash definida. Como o valor após # não mudou depois que o script carregou, window.onhashchange nunca dispara.
+A solução do atacante é hospedar uma página própria (no Exploit Server) contendo um <iframe> que carrega a página do blog com uma hash vazia (/#) e, no evento onload, concatena o payload ao src.
 <img width="960" height="320" alt="image" src="https://github.com/user-attachments/assets/c7771b9c-3393-4c5a-b4c2-40d99d25a39c" />
 
-1. Passo numerado e reprodutível.
-2. Payload final utilizado e por que ele contornou a restrição.
+Monte o <iframe> malicioso e simule a entrega à vítima
+<img width="837" height="411" alt="image" src="https://github.com/user-attachments/assets/26306856-cfa3-4358-a79e-2514dc655bbb" />
 
+`<iframe src="https://example.com/#" onload="this.src+='<img src=x onerror=print()>'"></iframe>`
+
+`<iframe src="https://example.com/#`
+
+Carregou https://example.com/# com sucesso.
+
+`onload="this.src+='<img src=x onerror=print()>'">`
+
+onload concatenou <img src=x onerror=print()> à hash.
+
+hashchange & XSS
+onhashchange disparou → print() executado!
+Exploit entregue à vítima! O iframe carregou o blog com "#", alterou a hash no onload e disparou print() na sessão da vítima.
+
+  
 ### Evidência HTTP (Request / Response)
 ```http
 GET /exemplo?q=... HTTP/1.1
