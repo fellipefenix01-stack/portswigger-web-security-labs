@@ -1,10 +1,10 @@
-# [PortSwigger XSS] <Nome do Lab> — <Tipo: Reflected / Stored / DOM>
+# [PortSwigger XSS] <DOM XSS in jQuery selector sink using a hashchange event> — <Tipo: DOM XSS>
 De : Fellipe Marques Sales
 - **Plataforma:** PortSwigger Web Security Academy
-- **Dificuldade:** Apprentice / Practitioner / Expert
+- **Dificuldade:** Apprentice
 - **CWE:** CWE-79 (Improper Neutralization of Input During Web Page Generation)
-- **Severidade (CVSS 3.1):** <Score> (<Vector, ex.: CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N>)
-- **Alvo / Parâmetro / Método:** `<METHOD> /caminho?parametro=`
+- **Severidade (CVSS 3.1):** alta
+- **Alvo / Parâmetro / Método:** `GET /#<fragment> (DOM / location.hash via hashchange, sem query string no servidor)`
 
 # 1. Resumo Executivo
 Nesse laboratório uma simples função de rolagem automática de um blog transforma um fragmento da URL em uma Injeção de HTML dentro de um seletor $(). Essa vulnerabilidade abre espaço para um ataque de Self-xss com um <iframe> com onload para entregar o exploit para a vítima 
