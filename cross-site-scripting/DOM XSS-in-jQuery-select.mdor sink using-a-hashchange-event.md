@@ -65,7 +65,7 @@ onhashchange disparou → print() executado!
 Exploit entregue à vítima! O iframe carregou o blog com "#", alterou a hash no onload e disparou print() na sessão da vítima.
 
   
-### Evidência HTTP (Request / Response)
-```http
-GET /exemplo?q=... HTTP/1.1
-Host: lab.example.net
+### 4. Recomendações Estruturadas para Remediação e Neutralização
+1\. Eliminação do Seletor Vulnerável e Adoção de APIs Nativas
+2\. Sanitização e Validação do Fragmento de Hash
+3\. Manipulação Segura de Dados de URL
