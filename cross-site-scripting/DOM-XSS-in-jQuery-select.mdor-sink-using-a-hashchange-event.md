@@ -71,7 +71,7 @@ O uso da função `$()` do jQuery para avaliar variáveis vindas do hash deve se
 
 
 2\. Sanitização e Validação do Fragmento de Hash
-Antes de processar qualquer valor extraído de `window.location.hash` ou `decodeURIComponent`, a aplicação deve validar rigorosamente o conteúdo contra uma lista de permissões (*allowlist*). A entrada deve aceitar exclusivamente caracteres alfanuméricos e hífens correspondentes a identificadores válidos.
+Antes de processar qualquer valor extraído de window.location.hash ou decodeURIComponent, a aplicação deve validar rigorosamente o conteúdo contra uma lista de permissões allowlist
 
 3\. Manipulação Segura de Dados de URL
 Todos os dados lidos a partir do fragmento de hash devem ser manipulados estritamente como strings literais.
