@@ -1,4 +1,4 @@
-# [PortSwigger XSS] <DOM XSS in jQuery selector sink using a hashchange event> — <Tipo: DOM XSS>
+# [PortSwigger XSS] DOM XSS in jQuery selector sink using a hashchange event — <Tipo: DOM XSS>
 De : Fellipe Marques Sales
 - **Plataforma:** PortSwigger Web Security Academy
 - **Dificuldade:** Apprentice
