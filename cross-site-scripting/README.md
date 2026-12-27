@@ -1,9 +1,5 @@
 # 🛡️ PortSwigger Web Security Academy — Laboratórios de XSS (Cross-Site Scripting)
-
-Bem-vindo(a) ao meu repositório de relatórios técnicos focados em **Cross-Site Scripting (XSS)**, baseados nos laboratórios práticos da [PortSwigger Web Security Academy](https://portswigger.net/web-security/all-labs).
-
 ## 📊 Relatórios
-
 Clique em **Ler Relatório** para acessar a análise técnica completa de cada laboratório.
 
 | Relatório | Laboratório |
