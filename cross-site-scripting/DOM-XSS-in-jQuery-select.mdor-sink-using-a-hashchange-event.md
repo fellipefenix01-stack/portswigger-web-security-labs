@@ -6,10 +6,10 @@ De : Fellipe Marques Sales
 - **Severidade (CVSS 3.1):** alta
 - **Alvo / Parâmetro / Método:** `GET /#<fragment> (DOM / location.hash via hashchange, sem query string no servidor)`
 
-# 1. Resumo Executivo
+# Resumo Executivo
 Nesse laboratório uma simples função de rolagem automática de um blog transforma um fragmento da URL em uma Injeção de HTML dentro de um seletor $(). Essa vulnerabilidade abre espaço para um ataque de Self-xss com um <iframe> com onload para entregar o exploit para a vítima 
 
-## 2. Reconhecimento e Contexto da Entrada
+## Reconhecimento e Contexto da Entrada
 ## Etapa 1
 O evento window.onhashchange só dispara quando o trecho após "#" muda após a página já ter carregado. Pressionar Enter de novo na mesma URL não aciona o evento
 
@@ -42,7 +42,7 @@ Quando a hash corresponde ao título de um post existente, o código obtém o el
 
 `if (post) post.get(0).scrollIntoView();`
 
-# 3. Reprodução Passo a Passo (PoC)
+# Reprodução Passo a Passo (PoC)
 Se você copiar a URL `https://example.com/#<img src=x onerror=print()>` e enviá-la diretamente à vítima, o navegador abre a página já com aquela hash definida. Como o valor após # não mudou depois que o script carregou, window.onhashchange nunca dispara.
 A solução do atacante é hospedar uma página própria (no Exploit Server) contendo um <iframe> que carrega a página do blog com uma hash vazia (/#) e, no evento onload, concatena o payload ao src.
 <img width="960" height="320" alt="image" src="https://github.com/user-attachments/assets/c7771b9c-3393-4c5a-b4c2-40d99d25a39c" />
@@ -65,7 +65,7 @@ onhashchange disparou → print() executado!
 Exploit entregue à vítima! O iframe carregou o blog com "#", alterou a hash no onload e disparou print() na sessão da vítima.
 
   
-### 4. Recomendações Estruturadas para Remediação e Neutralização
+### Recomendações Estruturadas para Remediação e Neutralização
 1\. Eliminação do Seletor Vulnerável e Adoção de APIs Nativas
 O uso da função `$()` do jQuery para avaliar variáveis vindas do hash deve ser descontinuado. A busca de elementos no DOM deve ser feita com seletores nativos estritos.
 
