@@ -4,7 +4,8 @@ Laboratório: XSS refletido em atributo com colchetes angulares codificados em H
 De : Fellipe Marques Sales 
 
 Quando alguém tenta realizar um ataque (XSS) Cross site script, em sua maioria se utiliza de < > que são chamados de angle brackets. para assim fazer o navegador criar uma TAG NOVA. No caso desse laboratório o servidor web codifica ou bloqueia os < > . Por isso tentar injetar um tag HTML nesse caso seria completamente inútil. Chamamos esse tipo de controle de HTML encoded
-<img width="579" height="234" alt="image" src="https://github.com/user-attachments/assets/40423459-a539-4384-b3d5-2214e7013985" />
+<img width="1583" height="640" alt="image" src="https://github.com/user-attachments/assets/2e66e2ea-cd2e-4422-9a66-31ca43c8dad9" />
+
 
 Como podemos ver o HTML encoded transforma entradas maliciosas em texto puro assim evitando possível vulnerabilidade XSS
 Porém quando vamos analisar o código do lab a fundo podemos ver algo interessante após realizar uma busca na ferramenta de pesquisa do site e examinar o código.
